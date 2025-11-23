@@ -1,0 +1,197 @@
+/* --- GLOBAL RESET --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* --- FOREST BACKGROUND --- */
+.forest-bg {
+        background: url('magicalforest.jpeg') no-repeat center/cover;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+}
+
+/* --- STARRY NIGHT OVERLAY --- */
+.starry-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: url('https://cdn.pixabay.com/photo/2013/07/12/18/48/stars-153165_1280.png');
+    opacity: 0.5;
+    animation: moveStars 40s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes moveStars {
+    from { background-position: 0 0; }
+    to { background-position: -1000px -1000px; }
+}
+
+/* --- CENTER BOX --- */
+.start-container {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(0,0,0,0.45);
+    padding: 35px 50px;
+    border-radius: 20px;
+    color: white;
+    backdrop-filter: blur(5px);
+}
+
+/* --- TITLE --- */
+.title {
+    font-size: 32px;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+/* --- BUTTONS --- */
+.btn {
+    display: block;
+    margin: 15px auto;
+    padding: 12px 28px;
+    font-size: 18px;
+    background: rgba(255, 255, 255, 0.25);
+    border: 2px solid white;
+    color: white;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: rgba(255, 255, 255, 0.45);
+    transform: scale(1.05);
+}
+/* ---------- LEVEL 1 QUIZ ---------- */
+
+.quiz-container {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70%;
+    max-width: 520px;
+    background: rgba(0,0,0,0.55);
+    padding: 30px;
+    border-radius: 18px;
+    color: white;
+    text-align: center;
+    backdrop-filter: blur(6px);
+}
+
+.quiz-title {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.question-text {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.option-btn {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    font-size: 17px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: 1px solid white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.option-btn:hover {
+    background: rgba(255,255,255,0.35);
+}
+
+.feedback {
+    font-size: 18px;
+    margin-top: 18px;
+}
+
+.next-btn {
+    margin-top: 20px;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 14px;
+    border: 1px solid white;
+    background: rgba(255,255,255,0.3);
+    color: white;
+    cursor: pointer;
+}
+
+.next-btn:hover {
+    background: rgba(255,255,255,0.5);
+}
+
+/* --- CHARM ANIMATION --- */
+.charm {
+    width: 70px;
+    position: absolute;
+    top: 80%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+}
+
+.fly {
+    animation: charmFly 1.2s ease-out forwards;
+}
+
+@keyframes charmFly {
+    0% { transform: translate(-50%, 20px) scale(0.5); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translate(-50%, -260px) scale(1.2); opacity: 0; }
+}
+/* butterflies (uses inline data-uri) */
+.butterfly {
+  position: fixed;
+  width: 48px;
+  height: 48px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 4px 8px rgba(255,200,80,0.6));
+  animation-name: butterflyFly;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  z-index: 8;
+  pointer-events: none;
+  transform-origin: center;
+}
+
+@keyframes butterflyFly {
+  0% { transform: translateY(0) rotate(0) scale(0.8); opacity:0; }
+  10% { opacity:1; }
+  50% { transform: translateY(-50vh) rotate(20deg) scale(1.05); }
+  100% { transform: translateY(-110vh) rotate(-10deg) scale(1.1); opacity:0; }
+}
+
+/* collected grid */
+.overlay-center { position: fixed; inset:0; display:flex;align-items:center;justify-content:center; z-index:60; }
+.treasure-panel { background: rgba(255,255,255,0.95); padding:18px;border-radius:12px; width:84%; max-width:760px; color:#111; text-align:center; }
+.collected-grid { display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px; }
+.col-item { background:linear-gradient(180deg,#fff0,#fff0); padding:8px 10px; border-radius:8px; border:1px solid rgba(0,0,0,0.06); font-weight:600; }
+.hidden{display:none}
+/* ---------------- LEVEL 2 BACKGROUND IMAGE AREA ---------------- */
+
+.level2-bg {
+    position: absolute;
+    top: 0; 
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    z-index: -1;  /* Keeps it behind the quiz box */
+    transition: background-image 1s ease-in-out;
+}

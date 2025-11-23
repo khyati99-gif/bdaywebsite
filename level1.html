@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Level 1 — Trial of Memories</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+</head>
+<body class="forest-bg">
+  <!-- butterflies (no extra asset needed) -->
+  <div id="butterfly-container"></div>
+
+  <div class="starry-overlay"></div>
+
+  <main class="level1-screen">
+    <div class="quiz-container">
+      <h2 class="quiz-title">✨ Level 1: The Trial of Memories ✨</h2>
+      <p class="hint">Answer from your memories — type freely (answers are flexible).</p>
+
+      <div id="question-box">
+        <div id="q-number" class="q-number"></div>
+        <div id="q-text" class="question-text">Loading...</div>
+
+        <input id="answer-input" class="answer-input" placeholder="Type your answer here" autocomplete="off" />
+        <div style="display:flex;gap:10px;margin-top:12px;justify-content:center">
+          <button id="submit-btn" class="option-btn">Submit</button>
+          <button id="skip-btn" class="option-btn" title="Skip this question">Skip</button>
+        </div>
+
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+      </div>
+
+      <div id="progress" class="progress">Charms collected: <span id="collected-count">0</span>/20</div>
+    </div>
+
+    <!-- hidden charm image used for fly animation -->
+    <img id="charm-template" src="https://cdn-icons-png.flaticon.com/512/742/742751.png" alt="charm" style="display:none"/>
+
+    <!-- treasure overlay (shown when all collected) -->
+    <div id="treasure-overlay" class="hidden overlay-center">
+      <div class="treasure-panel">
+        <h3>Treasure Chest Opened!</h3>
+        <p id="final-text" class="final-text"></p>
+        <div id="collected-grid" class="collected-grid"></div>
+        <div style="margin-top:14px">
+          <button id="to-level2" class="next-btn">Proceed to Level 2 🌙</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- confetti canvas -->
+    <canvas id="confetti-canvas" class="confetti"></canvas>
+  </main>
+
+  <script src="level1.js"></script>
+</body>
+</html>
